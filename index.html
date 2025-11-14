@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PG Strategy – Mailing Manager (Demo)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="pg-header">
+    <div class="pg-brand">
+      <img src="pg-logo.png" alt="PG Strategy" class="pg-logo-img" />
+      <div class="pg-title">Mailing Manager – Demo Aula</div>
+    </div>
+  </header>
+
+  <nav class="pg-nav">
+    <div class="dropdown menu-item">
+      <button class="nav-btn">Analista ▾</button>
+      <div class="dropdown-menu">
+        <button class="tab-link" data-tab="analista">Criação de Mailing</button>
+        <button class="tab-link" data-tab="filtros">Filtros</button>
+      </div>
+    </div>
+
+    <div class="dropdown menu-item">
+      <button class="nav-btn">Administração ▾</button>
+      <div class="dropdown-menu">
+        <button class="tab-link" data-tab="adm">Carteiras & Layout</button>
+        <button class="tab-link" data-tab="contratantes">Contratantes</button>
+        <button class="tab-link" data-tab="phones">Fonte de Telefones</button>
+        <button class="tab-link" data-tab="ranking">Ranking Telefones</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="pg-main">
+    <!-- Analista -->
+    <section id="tab-analista" class="tab active">
+      <h2>Criação de Mailing (Demo com 100 registros)</h2>
+
+      <div id="analistaEmpty" class="empty-state hidden">
+        <div class="empty-card">
+          <h3>Nenhuma carteira cadastrada</h3>
+          <p>Cadastre uma carteira em <b>Administração → Carteiras & Layout</b> para começar.</p>
+          <button class="pg-btn go-adm">Ir para Carteiras</button>
+        </div>
+      </div>
+
+      <div id="analistaContent" class="analista-content hidden">
+        <div class="grid two">
+          <div class="card">
+            <label>Carteira</label>
+            <select id="carteiraSelect"></select>
+          </div>
+          <div class="card">
+            <label>Ordem de Telefones (arraste para ordenar)</label>
+            <ul id="phoneOrder" class="dnd-list"></ul>
+          </div>
+        </div>
+
+        <div class="grid two">
+          <div class="card">
+            <h3>Filtros disponíveis</h3>
+            <p class="muted">Demo: 4 filtros, 25 CPFs em cada (total 100).</p>
+            <ul id="filtrosDisponiveis" class="dnd-list"></ul>
+          </div>
+          <div class="card">
+            <h3>Filtros selecionados (ordem de aplicação)</h3>
+            <p class="muted">A ordem aqui muda a ordem do mailing.</p>
+            <ul id="filtrosSelecionados" class="dnd-list"></ul>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button id="btnPreview" class="pg-btn primary" disabled>Pré-visualizar (10 linhas)</button>
+          <button id="btnExport" class="pg-btn" disabled>Exportar CSV</button>
+        </div>
+
+        <div class="table-wrap">
+          <table id="previewTable">
+            <thead></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <!-- Mailings existentes dentro do Analista -->
+        <h2 style="margin-top:24px">Mailings existentes (carteira selecionada)</h2>
+        <div class="grid two">
+          <div class="card">
+            <p class="muted">
+              Lista e <b>reprocessa</b> mailings salvos para a carteira escolhida acima.
+            </p>
+            <button id="btnListarMailingsAnalista" class="pg-btn" disabled>Listar salvos</button>
+          </div>
+          <div class="card">
+            <h3>Arquivos salvos</h3>
+            <table id="exTableAnalista">
+              <thead>
+                <tr><th>Data</th><th>Registros</th><th>Ações</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filtros -->
+    <section id="tab-filtros" class="tab">
+      <h2>Filtros por Carteira (Demo)</h2>
+      <div class="card">
+        <label>Carteira</label>
+        <select id="carteiraFiltros"></select>
+      </div>
+
+      <div class="grid two">
+        <div class="card">
+          <h3>Novo/Editar Filtro (somente visual na demo)</h3>
+          <label>Id</label>
+          <input id="filtroId" placeholder="ex: f1, f2..." />
+          <label>Nome</label>
+          <input id="filtroNome" placeholder="ex: Atraso > 5" />
+          <label>SQL (deve retornar DISTINCT cnpj_cpf)</label>
+          <textarea id="filtroSql" rows="6" placeholder="SELECT DISTINCT cnpj_cpf FROM ..."></textarea>
+          <button id="btnSalvarFiltro" class="pg-btn primary" disabled>Salvar (desabilitado na demo)</button>
+        </div>
+        <div class="card">
+          <h3>Filtros cadastrados (demo)</h3>
+          <ul id="listaFiltros" class="list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ADM: Carteiras & Layout -->
+    <section id="tab-adm" class="tab">
+      <h2>Carteiras (Layout/Concat + SQL base opcional)</h2>
+      <div class="card">
+        <div class="grid two">
+          <div>
+            <label>Nome da Carteira</label>
+            <input id="admCarteiraNome" placeholder="ex: Boticario" />
+            <label>Contratantes (informativo, vírgulas)</label>
+            <input id="admContratantes" placeholder="BOTICARIO_STRATEGY" />
+          </div>
+          <div>
+            <label>SQL Base da Carteira (opcional)</label>
+            <textarea id="admSqlBase" rows="8" placeholder="SELECT ... FROM schema.tabela alias WHERE ..."></textarea>
+          </div>
+        </div>
+
+        <h4>Concat Dinâmico (por FROM + Campos)</h4>
+        <label>FROM (com alias)</label>
+        <input id="admFromClause" placeholder="bidwon_sch.contratos_bo_online b" />
+        <div class="grid two">
+          <div>
+            <label>Prefixo</label>
+            <input id="admPrefix" placeholder="BOTICARIO" />
+          </div>
+          <div>
+            <label>Separador</label>
+            <input id="admSep" placeholder="!" />
+          </div>
+        </div>
+        <label>Campos para concatenar (vírgulas)</label>
+        <input id="admFields" placeholder="cnpj_cpf,nome_cliente,contrato,produto,data_nascimento" />
+        <label>Extras (vírgulas)</label>
+        <input id="admConcatExtras" placeholder="extra1,extra2,extra3" />
+
+        <p class="muted" style="margin-top:8px">Opcional: layout por template</p>
+        <label>Template Concat</label>
+        <input id="admConcat" placeholder="BOTICARIO!{cnpj_cpf}!{nome_cliente}!{contrato}!{produto}!{data_nascimento}" />
+        <label>Extras do Template (vírgulas)</label>
+        <input id="admExtras" placeholder="extra1,extra2,extra3" />
+
+        <button id="btnSalvarCarteira" class="pg-btn primary" style="margin-top:10px">Salvar Carteira (demo)</button>
+      </div>
+    </section>
+
+    <!-- ADM: Contratantes -->
+    <section id="tab-contratantes" class="tab">
+      <h2>Contratantes por Carteira</h2>
+      <div class="grid two">
+        <div class="card">
+          <label>Carteira</label>
+          <select id="contrCarteira"></select>
+          <label>Novo contratante</label>
+          <input id="novoContr" placeholder="ex: BOTICARIO_STRATEGY_2" />
+          <button id="btnAddContr" class="pg-btn" disabled>Adicionar (demo)</button>
+        </div>
+        <div class="card">
+          <h3>Lista de contratantes</h3>
+          <ul id="listaContratantes" class="list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ADM: Fonte de Telefones -->
+    <section id="tab-phones" class="tab">
+      <h2>Fonte de Telefones por Carteira</h2>
+      <div class="card">
+        <div class="grid two">
+          <div>
+            <label>Carteira</label>
+            <input id="psCarteira" placeholder="Boticario" />
+            <label>Schema (ONLINE)</label>
+            <input id="psSchemaOnline" placeholder="cobbppr_sch" />
+            <label>Tabela (ONLINE)</label>
+            <input id="psTabelaOnline" placeholder="telefones_online" />
+          </div>
+          <div>
+            <label>Schema (RETRO)</label>
+            <input id="psSchemaRetro" placeholder="cobbppr_sch" />
+            <label>Tabela (RETRO)</label>
+            <input id="psTabelaRetro" placeholder="telefones" />
+            <label>IDs de contratante (vírgulas)</label>
+            <input id="psIds" placeholder="2,99,101" />
+          </div>
+        </div>
+        <label>Campos (score, validade, tipo, prioridade, numero, cnpj_cpf)</label>
+        <input id="psCampos" placeholder="score,data_ultima_modificacao,tipo,hot,telefone,cnpj_cpf" />
+        <button id="btnSalvarPhoneSource" class="pg-btn" disabled>Salvar Fonte Telefones (demo)</button>
+      </div>
+    </section>
+
+    <!-- ADM: Ranking -->
+    <section id="tab-ranking" class="tab">
+      <h2>Ranking Global de Telefones</h2>
+      <div class="card">
+        <label>Campos (vírgulas) — ordem desc</label>
+        <input id="rankCampos" placeholder="telefone_1,telefone_2,telefone_3,telefone_4,telefone_5" />
+        <button id="btnSalvarRanking" class="pg-btn" disabled>Salvar Ranking (demo)</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pg-footer">© PG Strategy — Mailing Manager Demo</footer>
+  <script src="/static/app.js"></script>
+</body>
+</html>

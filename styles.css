@@ -1,0 +1,322 @@
+/* ===========================
+   PG Strategy — Premium Black + PG Colors
+   =========================== */
+
+/* ---- Tokens ---- */
+:root{
+  /* Base */
+  --bg: #0a0a0a;
+  --bg-gradient: radial-gradient(1200px 600px at 10% -10%, #131827 0%, transparent 55%), #0a0a0a;
+  --surface: #111319;
+  --surface-2: #0f121a;
+  --stroke: rgba(255,255,255,0.08);
+  --divider: rgba(255,255,255,0.06);
+
+  /* Texto */
+  --text: #eef2f8;
+  --muted: #aab4c8;
+
+  /* Acentos (PG) */
+  --pg-blue: #2f6bff;
+  --pg-cyan: #71e2ff;
+  --pg-mint: #7af2d2;
+
+  /* Estados */
+  --success: #46d7b6;
+  --warning: #f2c94c;
+  --danger:  #ff6b8a;
+
+  /* Radius & Sombra */
+  --r-sm: 8px; --r-md: 12px; --r-lg: 16px;
+  --shadow-1: 0 8px 26px rgba(0,0,0,.35);
+}
+
+/* ---- Reset ---- */
+*{ box-sizing: border-box; margin:0; padding:0; }
+html, body{ height:100%; }
+body{
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+  color: var(--text);
+  background: var(--bg-gradient);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+.hidden{ display:none!important; }
+.muted{ color: var(--muted); }
+
+/* ---- Header ---- */
+.pg-header{
+  position: sticky; top:0; z-index:100;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:14px 22px;
+  background: linear-gradient(180deg, rgba(47,107,255,.12), rgba(113,226,255,.06));
+  border-bottom: 1px solid var(--stroke);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: var(--shadow-1);
+}
+.pg-brand{ display:flex; align-items:center; gap:12px; }
+.pg-title{ font-weight:800; letter-spacing:.4px; }
+
+/* ---- Sidebar ---- */
+.pg-nav{
+  position: fixed; top:64px; left:0; bottom:0; width:260px;
+  padding:14px; overflow-y:auto;
+  background: linear-gradient(180deg, rgba(122,242,210,.06), rgba(47,107,255,.05));
+  border-right: 1px solid var(--stroke);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.menu-item{ margin-bottom:12px; }
+.nav-btn{
+  width:100%; text-align:left; cursor:pointer;
+  background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+  color: var(--text);
+  border: 1px solid var(--divider);
+  padding:10px 12px; font-size:14px; font-weight:700;
+  border-radius: var(--r-md);
+  transition: .22s ease;
+}
+.nav-btn:hover{
+  border-color: rgba(113,226,255,.45);
+  box-shadow: 0 0 0 2px rgba(113,226,255,.12) inset;
+}
+.dropdown-menu{ display:none; flex-direction:column; gap:8px; margin-top:8px; }
+.dropdown.active .dropdown-menu{ display:flex; }
+.dropdown-menu button{
+  background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+  color: var(--text);
+  border: 1px solid var(--divider);
+  padding:9px 10px; text-align:left; cursor:pointer; font-size:13px;
+  border-radius: var(--r-md);
+  transition: .2s ease;
+}
+.dropdown-menu button:hover{
+  border-color: rgba(47,107,255,.45);
+  background: linear-gradient(180deg, rgba(47,107,255,.12), rgba(255,255,255,.02));
+}
+
+/* ---- Main / Tabs ---- */
+.pg-main{ margin-left:276px; padding:24px 28px 40px; min-height:100vh; }
+.tab{ display:none; } .tab.active{ display:block; }
+h2{ font-weight:900; letter-spacing:.4px; margin: 6px 0 12px; }
+
+/* ---- Empty state ---- */
+.empty-card{
+  background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
+  border: 1px dashed var(--divider);
+  border-radius: var(--r-lg);
+  padding: 24px;
+  text-align: center;
+}
+.empty-card h3{ margin-bottom:6px; }
+.empty-card p{ color:var(--muted); margin:0 0 12px; }
+
+/* ---- Grid ---- */
+.grid{ display:grid; gap:16px; }
+.grid.two{ grid-template-columns: 1fr 1fr; }
+@media (max-width: 1024px){
+  .grid.two{ grid-template-columns: 1fr; }
+  .pg-main{ margin-left:0; padding-top:90px; }
+  .pg-nav{ position:static; width:100%; }
+}
+
+/* ---- Cards ---- */
+.card{
+  background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+  border: 1px solid var(--stroke);
+  border-radius: var(--r-lg);
+  padding: 16px;
+  box-shadow: var(--shadow-1);
+}
+.card h3{ margin-bottom:8px; font-weight:800; }
+
+/* ---- Inputs / Selects ---- */
+label{ display:block; margin-bottom:6px; font-weight:700; color:var(--muted); }
+input, select, textarea{
+  width:100%;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--divider);
+  border-radius: var(--r-md);
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  font-size: 14px;
+  transition: .2s ease;
+  outline: none;
+  appearance: none;
+}
+input::placeholder, textarea::placeholder{ color:#808aa1; }
+input:focus, select:focus, textarea:focus{
+  border-color: var(--pg-cyan);
+  box-shadow: 0 0 0 3px rgba(113,226,255,.16);
+  background: var(--surface-2);
+}
+/* — tornar as opções visíveis no dark */
+select option{
+  color: var(--text);
+  background: var(--surface);
+}
+/* seta do select (simples) */
+select{
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--pg-cyan) 50%),
+    linear-gradient(135deg, var(--pg-cyan) 50%, transparent 50%),
+    linear-gradient(to right, transparent, transparent);
+  background-position:
+    calc(100% - 18px) calc(50% - 3px),
+    calc(100% - 12px) calc(50% - 3px),
+    calc(100% - 2.2rem) 50%;
+  background-size: 6px 6px, 6px 6px, 1px 1px;
+  background-repeat: no-repeat;
+  padding-right: 2.4rem;
+}
+
+/* ---- Buttons ---- */
+.pg-btn{
+  background: linear-gradient(135deg, rgba(47,107,255,.18), rgba(113,226,255,.18));
+  color: var(--text);
+  border: 1px solid rgba(113,226,255,.35);
+  padding: 10px 14px;
+  cursor: pointer;
+  border-radius: var(--r-md);
+  margin-right: 8px;
+  font-weight: 800;
+  transition: transform .15s ease, box-shadow .25s ease, border-color .25s ease, background .25s ease;
+}
+.pg-btn:hover{
+  transform: translateY(-1px);
+  border-color: rgba(113,226,255,.7);
+  box-shadow: 0 10px 24px rgba(113,226,255,.12), 0 2px 0 rgba(255,255,255,.06) inset;
+}
+.pg-btn.primary{
+  background: linear-gradient(135deg, var(--pg-cyan) 0%, var(--pg-mint) 55%, var(--pg-blue) 100%);
+  color:#08101e;
+  border-color: transparent;
+  box-shadow: 0 12px 30px rgba(47,107,255,.28);
+}
+.pg-btn.primary:hover{ box-shadow: 0 14px 36px rgba(47,107,255,.36); }
+
+/* ---- Drag & Drop ---- */
+.dnd-list{
+  list-style:none; padding:8px; margin:0; min-height:52px;
+  background: var(--surface);
+  border: 1px dashed var(--divider);
+  border-radius: var(--r-md);
+}
+.dnd-list li{
+  padding:10px 12px;
+  background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
+  border: 1px solid var(--divider);
+  margin-bottom:8px;
+  border-radius: var(--r-md);
+  cursor:grab;
+  transition: .18s ease;
+}
+.dnd-list li:hover{
+  border-color: rgba(47,107,255,.45);
+  box-shadow: 0 0 0 2px rgba(47,107,255,.12) inset;
+}
+.dnd-list li.dragging{
+  opacity:.95; transform: scale(.995);
+  background: rgba(113,226,255,.08);
+  border-color: rgba(113,226,255,.6);
+}
+
+/* ---- Tabela ---- */
+.table-wrap{
+  overflow-x:auto; margin-top:16px;
+  border:1px solid var(--stroke);
+  border-radius: var(--r-lg);
+  background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+  box-shadow: var(--shadow-1);
+}
+table{ width:100%; border-collapse:collapse; font-size:14px; }
+th, td{
+  border-bottom:1px solid var(--divider);
+  padding:12px 12px; text-align:left;
+}
+th{
+  position:sticky; top:0; z-index:1;
+  background: linear-gradient(180deg, rgba(47,107,255,.14), rgba(255,255,255,.02));
+  color: var(--text);
+  font-weight:900; letter-spacing:.4px; text-transform:uppercase; font-size:12px;
+  border-bottom:1px solid rgba(113,226,255,.22);
+}
+tbody tr:nth-child(even){ background: rgba(255,255,255,.02); }
+tbody tr:hover{ background: rgba(113,226,255,.06); }
+
+/* ---- Footer ---- */
+.pg-footer{
+  padding:14px 24px; margin-top:24px;
+  background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
+  border-top:1px solid var(--stroke);
+  text-align:center; font-size:13px; color:var(--muted);
+}
+
+/* ---- Scrollbar ---- */
+*{ scrollbar-width: thin; scrollbar-color: rgba(113,226,255,.35) transparent; }
+*::-webkit-scrollbar{ height:10px; width:10px; }
+*::-webkit-scrollbar-track{ background: transparent; }
+*::-webkit-scrollbar-thumb{
+  background: linear-gradient(180deg, var(--pg-cyan), var(--pg-blue));
+  border-radius: 10px; border: 2px solid #0a0a0a;
+}
+/* ================================
+   AJUSTES DE HEADER + LOGO + SIDEBAR
+   ================================ */
+
+/* Logo menor */
+.pg-logo-img{
+  height: 26px;   /* Ajuste fino: pode usar 22px se quiser ainda menor */
+  width: auto;
+  display: block;
+}
+
+/* Header mais fino e moderno */
+.pg-header{
+  position: sticky; top:0; z-index:100;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:6px 16px;                /* ↓ antes era 14px 22px */
+  min-height: 48px;                /* barra mais baixa */
+  background: linear-gradient(180deg, rgba(47,107,255,.12), rgba(113,226,255,.06));
+  border-bottom: 1px solid var(--stroke);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: var(--shadow-1);
+}
+
+/* Marca com espaçamento menor */
+.pg-brand{
+  display:flex; align-items:center; gap:8px;
+}
+
+/* Título mais clean */
+.pg-title{
+  font-weight:800;
+  letter-spacing:.4px;
+  font-size: 14px;      /* ↓ antes era maior */
+  margin-top:2px;
+}
+
+/* Sidebar acompanha o header reduzido */
+.pg-nav{
+  position: fixed;
+  top: 52px;  /* ↓ antes era 64px */
+  left:0;
+  bottom:0;
+  width:260px;
+  padding:14px;
+  overflow-y:auto;
+  background: linear-gradient(180deg, rgba(122,242,210,.06), rgba(47,107,255,.05));
+  border-right: 1px solid var(--stroke);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* Conteúdo principal alinhado ao novo layout */
+.pg-main{
+  margin-left: 270px;      /* leve ajuste */
+  padding: 20px 26px 36px; /* padding menor */
+  min-height: 100vh;
+}
